@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Publication extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'title', 'abstract', 'journal_or_conference_name',
+        'publication_year', 'doi', 'paper_url', 'citation_count',
+    ];
+
+    public function publicationAuthors(): HasMany
+    {
+        return $this->hasMany(PublicationAuthor::class)->orderBy('author_order');
+    }
+
+    public function members(): BelongsToMany
+    {
+        return $this->belongsToMany(Member::class, 'publication_authors')
+                    ->withPivot('author_name', 'author_order')
+                    ->orderBy('pivot_author_order');
+    }
+}
