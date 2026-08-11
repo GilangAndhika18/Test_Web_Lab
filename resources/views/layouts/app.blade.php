@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Laravel') }} - Admin Dashboard</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -14,23 +14,87 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+    <body class="font-sans antialiased bg-gray-100">
+        <div class="min-h-screen flex">
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+            <!-- SIDEBAR -->
+            <aside class="w-64 bg-slate-900 text-slate-100 flex flex-col shrink-0 min-h-screen shadow-lg">
+                <!-- Brand / Logo -->
+                <div class="h-16 flex items-center px-6 border-b border-slate-800 font-bold text-lg tracking-wide text-indigo-400">
+                    <span>LAB MANAGEMENT</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="flex-1 px-4 py-6 space-y-1">
+                    {{-- Dashboard Link --}}
+                    <a href="{{ route('dashboard') }}" 
+                       class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('dashboard') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 00-1 1m-6 0h6"/>
+                        </svg>
+                        Dashboard
+                    </a>
+
+                    <div class="pt-4 pb-1 text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">
+                        Master Data
                     </div>
-                </header>
-            @endisset
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                    {{-- Members Link --}}
+                    <a href="{{ route('admin.members.index') }}" 
+                       class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('admin.members.*') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        Members Lab
+                    </a>
+
+                    {{-- Publications Link (Placeholder) --}}
+                    <a href="#" 
+                       class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        Publikasi
+                    </a>
+                </nav>
+
+                <!-- User Info & Logout -->
+                <div class="p-4 border-t border-slate-800">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-sm font-medium text-white">{{ Auth::user()->name }}</div>
+                            <div class="text-xs text-slate-400 capitalize">{{ Auth::user()->role }}</div>
+                        </div>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="p-2 text-slate-400 hover:text-red-400 transition-colors" title="Logout">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- KONTEN UTAMA (RIGHT AREA) -->
+            <div class="flex-1 flex flex-col min-w-0">
+                
+                <!-- Top Navbar Header -->
+                @if (isset($header))
+                    <header class="bg-white shadow-sm border-b border-gray-200 py-4 px-6 sm:px-8 w-full">
+                        <div class="max-w-7xl mx-auto">
+                            {{ $header }}
+                        </div>
+                    </header>
+                @endif
+
+                <!-- Main Content Slot -->
+                <main class="flex-1 p-8">
+                    {{ $slot }}
+                </main>
+            </div>
+
         </div>
     </body>
 </html>
