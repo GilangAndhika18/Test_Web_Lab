@@ -15,11 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('abstract')->nullable();
-            $table->string('journal_or_conference_name');
+            $table->string('publication_type')->nullable();
+            $table->string('journal_or_conference_name')->nullable();
             $table->integer('publication_year');
             $table->string('doi')->nullable();
             $table->string('paper_url')->nullable();
-            $table->integer('citation_count')->default(0);
             $table->timestamps();
         });
     }

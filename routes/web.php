@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\PublicationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,6 +24,11 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // Route Resource untuk Member (otomatis meng-cover 7 route CRUD standar)
     Route::resource('members', MemberController::class);
 
+});
+
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('members', MemberController::class);
+    Route::resource('publications', PublicationController::class); // <-- Tambahkan ini
 });
 
 require __DIR__.'/auth.php';
