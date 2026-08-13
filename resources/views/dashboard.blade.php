@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-admin-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('Dashboard Overview') }}
@@ -58,4 +58,4 @@
         <h3 class="text-lg font-bold text-gray-800">Selamat datang kembali, {{ Auth::user()->name }}!</h3>
         <p class="text-sm text-gray-600 mt-1">Anda masuk sebagai administrator. Gunakan menu sidebar sebelah kiri untuk mengelola data laboratorium.</p>
     </div>
-</x-app-layout>
+</x-admin-layout>

@@ -3,11 +3,16 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\GuestMemberController;
+use App\Http\Controllers\GuestPublicationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/member', [GuestMemberController::class, 'index'])->name('member');
+Route::get('/publikasi', [GuestPublicationController::class, 'index'])->name('publikasi');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

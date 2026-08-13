@@ -1,100 +1,179 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title ?? 'Laboratorium Visi Cerdas dan Sistem Cerdas - IVSS' }}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-        <title>{{ config('app.name', 'Laravel') }} - Admin Dashboard</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 antialiased flex flex-col min-h-screen">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased bg-gray-100">
-        <div class="min-h-screen flex">
-
-            <!-- SIDEBAR -->
-            <aside class="w-64 bg-slate-900 text-slate-100 flex flex-col shrink-0 min-h-screen shadow-lg">
-                <!-- Brand / Logo -->
-                <div class="h-16 flex items-center px-6 border-b border-slate-800 font-bold text-lg tracking-wide text-indigo-400">
-                    <span>LAB MANAGEMENT</span>
-                </div>
-
-                <!-- Navigation Links -->
-                <nav class="flex-1 px-4 py-6 space-y-1">
-                    {{-- Dashboard Link --}}
-                    <a href="{{ route('dashboard') }}" 
-                       class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('dashboard') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 00-1 1m-6 0h6"/>
-                        </svg>
-                        Dashboard
-                    </a>
-
-                    <div class="pt-4 pb-1 text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">
-                        Master Data
+    {{-- NAVBAR --}}
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="/" class="flex items-center space-x-3">
+                    <div class="bg-[#E5B800] text-black font-extrabold px-2.5 py-1.5 text-xs rounded-sm tracking-wider">VC</div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-gray-900 text-sm leading-tight">Visi Cerdas</span>
+                        <span class="text-[10px] text-gray-500 font-medium leading-none">& Sistem Cerdas</span>
                     </div>
+                </a>
 
-                    {{-- Members Link --}}
-                    <a href="{{ route('admin.members.index') }}" 
-                       class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('admin.members.*') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
-                        </svg>
-                        Members Lab
+                <!-- Navigation Links Dinamis -->
+                <div class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-wide text-gray-700">
+                    <a href="/" 
+                       class="{{ request()->is('/') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                        Home
+                    </a>
+                    
+                    <a href="#" 
+                       class="{{ request()->is('kegiatan*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                        Kegiatan
                     </a>
 
-                    {{-- Publications Link --}}
-                    <a href="{{ route('admin.publications.index') }}" 
-                    class="flex items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('admin.publications.*') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                        </svg>
+                    <a href="#" 
+                       class="{{ request()->is('profil*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                        Profil
+                    </a>
+
+                    <a href="/member" 
+                       class="{{ request()->is('member*') || request()->routeIs('member*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                        Member
+                    </a>
+
+                    <a href="/publikasi" 
+                       class="{{ request()->is('publikasi*') || request()->routeIs('publikasi*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Publikasi
                     </a>
-                </nav>
 
-                <!-- User Info & Logout -->
-                <div class="p-4 border-t border-slate-800">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <div class="text-sm font-medium text-white">{{ Auth::user()->name }}</div>
-                            <div class="text-xs text-slate-400 capitalize">{{ Auth::user()->role }}</div>
-                        </div>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="p-2 text-slate-400 hover:text-red-400 transition-colors" title="Logout">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                                </svg>
-                            </button>
-                        </form>
-                    </div>
+                    <a href="#" 
+                       class="{{ request()->is('contact*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                        Contact
+                    </a>
                 </div>
-            </aside>
 
-            <!-- KONTEN UTAMA (RIGHT AREA) -->
-            <div class="flex-1 flex flex-col min-w-0">
-                
-                <!-- Top Navbar Header -->
-                @if (isset($header))
-                    <header class="bg-white shadow-sm border-b border-gray-200 py-4 px-6 sm:px-8 w-full">
-                        <div class="max-w-7xl mx-auto">
-                            {{ $header }}
+                <!-- Action Button -->
+                 <div class="flex items-center space-x-3 text-xs font-bold">
+                    @if (Route::has('login'))
+                        @auth
+                            {{-- Jika User Sudah Login --}}
+                            <a href="{{ route('dashboard') }}" class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 transition-colors">
+                                Dashboard
+                            </a>
+                        @else
+                            {{-- Tombol Login --}}
+                            <a href="{{ route('login') }}" class="text-gray-700 hover:text-black px-4 py-2.5 transition-colors">
+                                Masuk
+                            </a>
+
+                            {{-- Tombol Register (opsional jika pendaftaran dibuka) --}}
+                            @if (Route::has('register'))
+                                <a href="{{ route('register') }}" class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 transition-colors">
+                                    Daftar
+                                </a>
+                            @endif
+                        @endauth
+                    @endif
+                </div>
+                <!-- <div class="hidden md:flex items-center">
+                    <a href="#" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-5 py-2.5 transition-colors">
+                        Hubungi Kami
+                    </a>
+                </div> -->
+            </div>
+        </div>
+    </nav>
+
+    {{-- MAIN CONTENT --}}
+    <main class="flex-grow">
+        {{ $slot }}
+    </main>
+
+    {{-- BANNER CTA SEBELUM FOOTER --}}
+    <section class="bg-[#E5B800] text-black py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest block text-black/80 mb-2">LABORATORIUM VISI CERDAS DAN SISTEM CERDAS</span>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900">Kenali lebih dekat kegiatan dan penelitian kami.</h3>
+            </div>
+            <a href="#" class="bg-black text-white hover:bg-gray-800 text-xs font-bold px-6 py-3.5 transition-colors shrink-0 flex items-center gap-2">
+                Akses Profil <span>&rarr;</span>
+            </a>
+        </div>
+    </section>
+
+    {{-- FOOTER --}}
+    <footer class="bg-[#111315] text-gray-400 text-xs py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-16">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-[#E5B800] text-black font-extrabold px-2.5 py-1.5 text-xs rounded-sm">VC</div>
+                        <div class="flex flex-col">
+                            <span class="font-extrabold text-white text-sm leading-tight">Visi Cerdas</span>
+                            <span class="text-[10px] text-gray-400 leading-none">& Sistem Cerdas</span>
                         </div>
-                    </header>
-                @endif
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed max-w-xs">
+                        Laboratorium Visi Cerdas dan Sistem Cerdas<br>
+                        Jurusan Teknologi Informasi<br>
+                        Politeknik Negeri Malang
+                    </p>
+                </div>
 
-                <!-- Main Content Slot -->
-                <main class="flex-1 p-8">
-                    {{ $slot }}
-                </main>
+                <!-- Col 2: Navigasi -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-4 text-[10px]">NAVIGASI</h4>
+                    <ul class="space-y-2.5 text-gray-400">
+                        <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kegiatan</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Profil</a></li>
+                        <li><a href="/member" class="hover:text-white transition-colors">Member</a></li>
+                        <li><a href="/publikasi" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Laboratorium -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-4 text-[10px]">LABORATORIUM</h4>
+                    <ul class="space-y-2.5 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Tentang Laboratorium</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Visi & Misi</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Fasilitas</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kegiatan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Kontak -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-4 text-[10px]">KONTAK</h4>
+                    <p class="text-gray-400 leading-relaxed space-y-1">
+                        <span>Jurusan Teknologi Informasi</span><br>
+                        <span>Politeknik Negeri Malang</span><br>
+                        <a href="#" class="text-gray-300 hover:text-white underline mt-2 block">Hubungi Kami &rarr;</a>
+                    </p>
+                </div>
             </div>
 
+            <div class="pt-8 border-t border-gray-800/80 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500">
+                <p>&copy; {{ date('Y') }} IVSS Laboratory. All rights reserved.</p>
+                <p>JTI Polinema</p>
+            </div>
         </div>
-    </body>
+    </footer>
+
+</body>
 </html>
