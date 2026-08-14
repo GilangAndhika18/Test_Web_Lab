@@ -23,7 +23,7 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo -->
                 <a href="/" class="flex items-center space-x-3">
-                    <div class="bg-[#E5B800] text-black font-extrabold px-2.5 py-1.5 text-xs rounded-sm tracking-wider">VC</div>
+                    <div class="bg-[#E5B800] text-black font-extrabold px-2.5 py-1.5 text-xs rounded-sm tracking-wider">IVSS</div>
                     <div class="flex flex-col">
                         <span class="font-extrabold text-gray-900 text-sm leading-tight">Visi Cerdas</span>
                         <span class="text-[10px] text-gray-500 font-medium leading-none">& Sistem Cerdas</span>
@@ -42,7 +42,7 @@
                         Kegiatan
                     </a>
 
-                    <a href="#" 
+                    <a href="/profileLab" 
                        class="{{ request()->is('profil*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Profil
                     </a>
@@ -107,26 +107,26 @@
                 <span class="text-[10px] font-bold uppercase tracking-widest block text-black/80 mb-2">LABORATORIUM VISI CERDAS DAN SISTEM CERDAS</span>
                 <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900">Kenali lebih dekat kegiatan dan penelitian kami.</h3>
             </div>
-            <a href="#" class="bg-black text-white hover:bg-gray-800 text-xs font-bold px-6 py-3.5 transition-colors shrink-0 flex items-center gap-2">
+            <a href="/profileLab" class="bg-black text-white hover:bg-gray-800 text-xs font-bold px-6 py-3.5 transition-colors shrink-0 flex items-center gap-2">
                 Akses Profil <span>&rarr;</span>
             </a>
         </div>
     </section>
 
     {{-- FOOTER --}}
-    <footer class="bg-[#111315] text-gray-400 text-xs py-16">
+    <footer class="bg-gray-100 border-t border-gray-200 text-gray-600 text-xs py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-16">
                 <!-- Col 1: Brand -->
                 <div class="space-y-4">
                     <div class="flex items-center space-x-3">
-                        <div class="bg-[#E5B800] text-black font-extrabold px-2.5 py-1.5 text-xs rounded-sm">VC</div>
+                        <div class="bg-[#E5B800] text-black font-extrabold px-2.5 py-1.5 text-xs rounded-sm">IVSS</div>
                         <div class="flex flex-col">
-                            <span class="font-extrabold text-white text-sm leading-tight">Visi Cerdas</span>
-                            <span class="text-[10px] text-gray-400 leading-none">& Sistem Cerdas</span>
+                            <span class="font-extrabold text-gray-900 text-sm leading-tight">Visi Cerdas</span>
+                            <span class="text-[10px] text-gray-500 leading-none">& Sistem Cerdas</span>
                         </div>
                     </div>
-                    <p class="text-gray-400 text-xs leading-relaxed max-w-xs">
+                    <p class="text-gray-600 text-xs leading-relaxed max-w-xs">
                         Laboratorium Visi Cerdas dan Sistem Cerdas<br>
                         Jurusan Teknologi Informasi<br>
                         Politeknik Negeri Malang
@@ -135,40 +135,40 @@
 
                 <!-- Col 2: Navigasi -->
                 <div>
-                    <h4 class="text-white font-bold uppercase tracking-wider mb-4 text-[10px]">NAVIGASI</h4>
-                    <ul class="space-y-2.5 text-gray-400">
-                        <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Kegiatan</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Profil</a></li>
-                        <li><a href="/member" class="hover:text-white transition-colors">Member</a></li>
-                        <li><a href="/publikasi" class="hover:text-white transition-colors">Blog</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    <h4 class="text-gray-900 font-bold uppercase tracking-wider mb-4 text-[10px]">NAVIGASI</h4>
+                    <ul class="space-y-2.5 text-gray-600">
+                        <li><a href="/" class="hover:text-gray-900 transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-gray-900 transition-colors">Kegiatan</a></li>
+                        <li><a href="#" class="hover:text-gray-900 transition-colors">Profil</a></li>
+                        <li><a href="/member" class="hover:text-gray-900 transition-colors">Member</a></li>
+                        <li><a href="/publikasi" class="hover:text-gray-900 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-gray-900 transition-colors">Contact</a></li>
                     </ul>
                 </div>
 
                 <!-- Col 3: Laboratorium -->
                 <div>
-                    <h4 class="text-white font-bold uppercase tracking-wider mb-4 text-[10px]">LABORATORIUM</h4>
-                    <ul class="space-y-2.5 text-gray-400">
-                        <li><a href="#" class="hover:text-white transition-colors">Tentang Laboratorium</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Visi & Misi</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Fasilitas</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Kegiatan</a></li>
+                    <h4 class="text-gray-900 font-bold uppercase tracking-wider mb-4 text-[10px]">LABORATORIUM</h4>
+                    <ul class="space-y-2.5 text-gray-600">
+                        <li><a href="#" class="hover:text-gray-900 transition-colors">Tentang Laboratorium</a></li>
+                        <li><a href="#" class="hover:text-gray-900 transition-colors">Visi & Misi</a></li>
+                        <li><a href="#" class="hover:text-gray-900 transition-colors">Fasilitas</a></li>
+                        <li><a href="#" class="hover:text-gray-900 transition-colors">Kegiatan</a></li>
                     </ul>
                 </div>
 
                 <!-- Col 4: Kontak -->
                 <div>
-                    <h4 class="text-white font-bold uppercase tracking-wider mb-4 text-[10px]">KONTAK</h4>
-                    <p class="text-gray-400 leading-relaxed space-y-1">
+                    <h4 class="text-gray-900 font-bold uppercase tracking-wider mb-4 text-[10px]">KONTAK</h4>
+                    <p class="text-gray-600 leading-relaxed space-y-1">
                         <span>Jurusan Teknologi Informasi</span><br>
                         <span>Politeknik Negeri Malang</span><br>
-                        <a href="#" class="text-gray-300 hover:text-white underline mt-2 block">Hubungi Kami &rarr;</a>
+                        <a href="#" class="text-gray-800 hover:text-black font-semibold underline mt-2 block">Hubungi Kami &rarr;</a>
                     </p>
                 </div>
             </div>
 
-            <div class="pt-8 border-t border-gray-800/80 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500">
+            <div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500">
                 <p>&copy; {{ date('Y') }} IVSS Laboratory. All rights reserved.</p>
                 <p>JTI Polinema</p>
             </div>

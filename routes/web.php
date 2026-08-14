@@ -13,6 +13,9 @@ Route::get('/', function () {
 
 Route::get('/member', [GuestMemberController::class, 'index'])->name('member');
 Route::get('/publikasi', [GuestPublicationController::class, 'index'])->name('publikasi');
+Route::get('/profileLab', function () {
+    return view('profileLab');
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

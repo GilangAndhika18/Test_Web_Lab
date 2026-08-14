@@ -17,29 +17,46 @@
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 
-                {{-- Toolbar Utama: Form Search & Tombol Tambah Member --}}
+                {{-- Toolbar Utama: Form Search, Filter Jabatan, & Tombol Tambah Member --}}
                 <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    {{-- Form Search --}}
-                    <form method="GET" action="{{ route('admin.members.index') }}" class="flex flex-1 gap-2">
-                        <div class="relative w-full md:w-80">
-                            <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, NIP/NIM, atau email..." class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm pl-9">
+                    <form method="GET" action="{{ route('admin.members.index') }}" class="flex flex-wrap md:flex-nowrap flex-1 gap-2">
+                        
+                        {{-- Keep Current Sorting when Submitting Filter --}}
+                        <input type="hidden" name="sort_by" value="{{ request('sort_by', 'name') }}">
+                        <input type="hidden" name="sort_order" value="{{ request('sort_order', 'asc') }}">
+
+                        {{-- Form Search --}}
+                        <div class="relative w-full md:w-64">
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, NIP/NIM..." class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm pl-9">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                                 </svg>
                             </div>
                         </div>
+
+                        {{-- Dropdown Filter Jabatan --}}
+                        <select name="position_id" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm">
+                            <option value="">-- Semua Jabatan --</option>
+                            @foreach($positions as $position)
+                                <option value="{{ $position->id }}" {{ request('position_id') == $position->id ? 'selected' : '' }}>
+                                    {{ $position->name }}
+                                </option>
+                            @endforeach
+                        </select>
+
                         <button type="submit" class="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-md text-sm font-medium transition-colors">
-                            Cari
+                            Filter
                         </button>
-                        @if($search)
+
+                        @if(request('search') || request('position_id') || request('sort_by'))
                             <a href="{{ route('admin.members.index') }}" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-md text-sm font-medium transition-colors">
                                 Reset
                             </a>
                         @endif
                     </form>
 
-                    {{-- Tombol Tambah Member (Dipindah ke Main Content) --}}
+                    {{-- Tombol Tambah Member --}}
                     <a href="{{ route('admin.members.create') }}" class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-md text-sm font-medium shadow-sm transition-colors shrink-0">
                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -54,7 +71,22 @@
                         <thead>
                             <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
                                 <th class="p-3">Avatar</th>
-                                <th class="p-3">Nama / NIP NIM</th>
+                                
+                                {{-- Header Nama dengan Sorting ASC / DESC --}}
+                                <th class="p-3">
+                                    @php
+                                        $nextOrder = (request('sort_by') === 'name' && request('sort_order') === 'asc') ? 'desc' : 'asc';
+                                    @endphp
+                                    <a href="{{ route('admin.members.index', array_merge(request()->query(), ['sort_by' => 'name', 'sort_order' => $nextOrder])) }}" class="flex items-center gap-1 hover:text-gray-900">
+                                        Nama / NIP NIM
+                                        @if(request('sort_by') === 'name' || !request('sort_by'))
+                                            <span>{{ request('sort_order') === 'desc' ? '↓' : '↑' }}</span>
+                                        @else
+                                            <span class="text-gray-300">↕</span>
+                                        @endif
+                                    </a>
+                                </th>
+
                                 <th class="p-3">Jabatan</th>
                                 <th class="p-3">Email</th>
                                 <th class="p-3">Status</th>
@@ -102,9 +134,6 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="p-8 text-center text-gray-500">
-                                        <svg class="w-12 h-12 mx-auto text-gray-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                                        </svg>
                                         Belum ada data member.
                                     </td>
                                 </tr>
@@ -113,9 +142,9 @@
                     </table>
                 </div>
 
-                {{-- Pagination --}}
+                {{-- Pagination dengan query string agar sorting & filter tidak hilang saat ganti halaman --}}
                 <div class="mt-4">
-                    {{ $members->links() }}
+                    {{ $members->appends(request()->query())->links() }}
                 </div>
 
             </div>

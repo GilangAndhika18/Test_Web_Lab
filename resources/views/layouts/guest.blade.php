@@ -22,7 +22,7 @@
                 {{-- Logo & Lab Title --}}
                 <a href="/" class="flex items-center space-x-3 group">
                     <div class="w-8 h-8 bg-[#E5B800] flex items-center justify-center font-black text-black text-xs tracking-wider">
-                        VSC
+                        IVSS
                     </div>
                     <div class="flex flex-col">
                         <span class="text-xs font-extrabold uppercase tracking-widest text-gray-900 leading-none">

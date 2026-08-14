@@ -13,18 +13,36 @@ class MemberController extends Controller
     public function index(Request $request)
     {
         $search = $request->query('search');
+        $positionId = $request->query('position_id');
+        $sortBy = $request->query('sort_by', 'created_at');
+        $sortOrder = $request->query('sort_order', 'desc');
 
         $members = Member::with('position')
+            // Filter Search (Nama, NIP/NIM, Email)
             ->when($search, function ($query, $search) {
-                return $query->where('name', 'like', "%{$search}%")
-                             ->orWhere('nip_nim', 'like', "%{$search}%")
-                             ->orWhere('email', 'like', "%{$search}%");
+                return $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('nip_nim', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+                });
             })
-            ->latest()
+            // Filter Berdasarkan Jabatan
+            ->when($positionId, function ($query, $positionId) {
+                return $query->where('position_id', $positionId);
+            })
+            // Sorting Berdasarkan Nama / Default Terbaru
+            ->when(in_array($sortBy, ['name']), function ($query) use ($sortBy, $sortOrder) {
+                return $query->orderBy($sortBy, $sortOrder === 'desc' ? 'desc' : 'asc');
+            }, function ($query) {
+                return $query->latest();
+            })
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.members.index', compact('members', 'search'));
+        // Mengambil semua data jabatan untuk dropdown filter pada View
+        $positions = Position::orderBy('level', 'asc')->get();
+
+        return view('admin.members.index', compact('members', 'search', 'positions'));
     }
 
     public function create()

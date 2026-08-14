@@ -76,10 +76,10 @@
                                         </div>
                                     </td>
                                     <td class="p-3 space-x-2">
-                                        @if($pub->paper_url)
-                                            <a href="{{ $pub->paper_url }}" target="_blank" class="text-xs text-blue-600 hover:underline">Link</a>
+                                        @if($pub->doi)
+                                            <a href="{{ $pub->doi }}" target="_blank" class="text-xs text-blue-600 hover:underline">Link</a>
                                         @endif
-                                        @if(!$pub->paper_url)
+                                        @if(!$pub->doi)
                                             <span class="text-xs text-gray-400">-</span>
                                         @endif
                                     </td>
