@@ -37,7 +37,7 @@
                         Home
                     </a>
                     
-                    <a href="#" 
+                    <a href="/kegiatan" 
                        class="{{ request()->is('kegiatan*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Kegiatan
                     </a>
@@ -101,7 +101,7 @@
     </main>
 
     {{-- BANNER CTA SEBELUM FOOTER --}}
-    <section class="bg-[#E5B800] text-black py-16">
+    <!-- <section class="bg-[#E5B800] text-black py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
                 <span class="text-[10px] font-bold uppercase tracking-widest block text-black/80 mb-2">LABORATORIUM VISI CERDAS DAN SISTEM CERDAS</span>
@@ -111,7 +111,7 @@
                 Akses Profil <span>&rarr;</span>
             </a>
         </div>
-    </section>
+    </section> -->
 
     {{-- FOOTER --}}
     <footer class="bg-gray-100 border-t border-gray-200 text-gray-600 text-xs py-16">
