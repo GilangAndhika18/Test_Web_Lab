@@ -17,7 +17,7 @@
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 
-                {{-- Toolbar Utama: Form Search, Filter Jabatan, & Tombol Tambah Member --}}
+                {{-- Toolbar Utama: Form Search, Filter Jabatan, Filter Tipe Penelitian, & Tombol Tambah Member --}}
                 <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <form method="GET" action="{{ route('admin.members.index') }}" class="flex flex-wrap md:flex-nowrap flex-1 gap-2">
                         
@@ -45,11 +45,19 @@
                             @endforeach
                         </select>
 
+                        {{-- Dropdown Filter Tipe Penelitian --}}
+                        <select name="research_type" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm">
+                            <option value="">-- Semua Penelitian --</option>
+                            <option value="skripsi" {{ request('research_type') == 'skripsi' ? 'selected' : '' }}>Skripsi / Tugas Akhir</option>
+                            <option value="hibah_dosen" {{ request('research_type') == 'hibah_dosen' ? 'selected' : '' }}>Riset Dosen</option>
+                            <option value="mandiri" {{ request('research_type') == 'mandiri' ? 'selected' : '' }}>Penelitian Mandiri</option>
+                        </select>
+
                         <button type="submit" class="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-md text-sm font-medium transition-colors">
                             Filter
                         </button>
 
-                        @if(request('search') || request('position_id') || request('sort_by'))
+                        @if(request('search') || request('position_id') || request('research_type') || request('sort_by'))
                             <a href="{{ route('admin.members.index') }}" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-md text-sm font-medium transition-colors">
                                 Reset
                             </a>
@@ -88,6 +96,7 @@
                                 </th>
 
                                 <th class="p-3">Jabatan</th>
+                                <th class="p-3">Tipe Penelitian</th>
                                 <th class="p-3">Email</th>
                                 <th class="p-3">Status</th>
                                 <th class="p-3 text-right">Aksi</th>
@@ -114,6 +123,23 @@
                                             {{ $member->position->name ?? 'Belum Diatur' }}
                                         </span>
                                     </td>
+                                    <td class="p-3">
+                                        @if($member->research_type === 'skripsi')
+                                            <span class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200 text-xs rounded-full font-medium inline-block">
+                                                Skripsi
+                                            </span>
+                                        @elseif($member->research_type === 'hibah_dosen')
+                                            <span class="px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs rounded-full font-medium inline-block">
+                                                Riset Dosen
+                                            </span>
+                                        @elseif($member->research_type === 'mandiri')
+                                            <span class="px-2.5 py-1 bg-purple-50 text-purple-700 border border-purple-200 text-xs rounded-full font-medium inline-block">
+                                                Mandiri
+                                            </span>
+                                        @else
+                                            <span class="text-xs text-gray-400">-</span>
+                                        @endif
+                                    </td>
                                     <td class="p-3 text-gray-600">{{ $member->email ?? '-' }}</td>
                                     <td class="p-3">
                                         @if($member->is_active)
@@ -133,7 +159,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="p-8 text-center text-gray-500">
+                                    <td colspan="7" class="p-8 text-center text-gray-500">
                                         Belum ada data member.
                                     </td>
                                 </tr>
@@ -142,7 +168,7 @@
                     </table>
                 </div>
 
-                {{-- Pagination dengan query string agar sorting & filter tidak hilang saat ganti halaman --}}
+                {{-- Pagination --}}
                 <div class="mt-4">
                     {{ $members->appends(request()->query())->links() }}
                 </div>

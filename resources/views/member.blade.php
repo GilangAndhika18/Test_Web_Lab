@@ -34,6 +34,13 @@
         
         // Sisa member selain Kepala Lab
         $otherMembers = $headOfLab ? $members->where('id', '!=', $headOfLab->id) : $members;
+
+        // Helper label untuk Research Type
+        $researchTypeLabels = [
+            'skripsi' => 'Skripsi / TA',
+            'hibah_dosen' => 'Riset Dosen',
+            'mandiri' => 'Penelitian Mandiri',
+        ];
     @endphp
 
     @if($headOfLab)
@@ -56,9 +63,19 @@
 
                 <!-- Info Kepala Lab -->
                 <div class="flex-1 space-y-4">
-                    <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest block">
-                        {{ $headOfLab->position->name ?? 'KEPALA LABORATORIUM' }}
-                    </span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest block">
+                            {{ $headOfLab->position->name ?? 'KEPALA LABORATORIUM' }}
+                        </span>
+
+                        {{-- Display Tipe Penelitian Kepala Lab jika ada --}}
+                        @if($headOfLab->research_type && isset($researchTypeLabels[$headOfLab->research_type]))
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-xs bg-amber-50 text-[#A38300] border border-amber-200/60">
+                                {{ $researchTypeLabels[$headOfLab->research_type] }}
+                            </span>
+                        @endif
+                    </div>
+
                     <h2 class="text-3xl font-extrabold text-gray-900 leading-tight">
                         {{ $headOfLab->name }}
                     </h2>
@@ -95,7 +112,7 @@
     </section>
     @endif
 
-    {{-- SECTION: ANGGOTA & TIM PENELITI (LIST HORIZONAL COMPACT) --}}
+    {{-- SECTION: ANGGOTA & TIM PENELITI (LIST HORIZONTAL COMPACT) --}}
     <section class="bg-white py-16 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
@@ -127,12 +144,22 @@
 
                             <!-- Info Member -->
                             <div>
-                                <span class="text-[9px] font-bold text-[#A38300] uppercase tracking-widest block mb-0.5">
-                                    {{ $member->position->name ?? 'PENELITI' }}
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                                    <span class="text-[9px] font-bold text-[#A38300] uppercase tracking-widest block">
+                                        {{ $member->position->name ?? 'PENELITI' }}
+                                    </span>
+
+                                    {{-- Tipe Penelitian (Badge) --}}
+                                    @if($member->research_type && isset($researchTypeLabels[$member->research_type]))
+                                        <span class="text-[9px] font-medium px-2 py-0.5 rounded-xs bg-gray-100 text-gray-600 border border-gray-200">
+                                            {{ $researchTypeLabels[$member->research_type] }}
+                                        </span>
+                                    @endif
+                                </div>
+
                                 <h3 class="text-base sm:text-lg font-bold text-gray-900">{{ $member->name }}</h3>
                                 @if($member->nip_nim)
-                                    <p class="text-xs text-gray-400">NIP. {{ $member->nip_nim }}</p>
+                                    <p class="text-xs text-gray-400">NIP/NIM. {{ $member->nip_nim }}</p>
                                 @endif
                             </div>
                         </div>

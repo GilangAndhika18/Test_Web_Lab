@@ -77,9 +77,14 @@
                                     </td>
                                     <td class="p-3 space-x-2">
                                         @if($pub->doi)
-                                            <a href="{{ $pub->doi }}" target="_blank" class="text-xs text-blue-600 hover:underline">Link</a>
-                                        @endif
-                                        @if(!$pub->doi)
+                                            <a href="{{ Str::startsWith($pub->doi, 'http') ? $pub->doi : 'https://doi.org/' . $pub->doi }}" target="_blank" class="text-xs text-blue-600 hover:underline">
+                                                Link
+                                            </a>
+                                        @elseif($pub->paper_url)
+                                            <a href="{{ $pub->paper_url }}" target="_blank" class="text-xs text-blue-600 hover:underline">
+                                                Link
+                                            </a>
+                                        @else
                                             <span class="text-xs text-gray-400">-</span>
                                         @endif
                                     </td>

@@ -23,10 +23,10 @@
                     </p>
 
                     <div class="flex flex-wrap gap-4">
-                        <a href="#" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-6 py-3.5 transition-colors">
+                        <a href="/profileLab" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-6 py-3.5 transition-colors">
                             Profil Laboratorium
                         </a>
-                        <a href="#" class="border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-bold px-6 py-3.5 transition-colors">
+                        <a href="/kegiatan" class="border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-bold px-6 py-3.5 transition-colors">
                             Lihat Kegiatan
                         </a>
                     </div>
@@ -67,7 +67,7 @@
                         Laboratorium menjadi tempat bagi dosen dan mahasiswa untuk melakukan penelitian, pengembangan, serta pembelajaran pada bidang teknologi pengolahan citra dan sistem cerdas.
                     </p>
                     <div class="pt-2">
-                        <a href="#" class="inline-flex items-center text-xs font-bold text-gray-900 hover:text-[#A38300] transition-colors gap-2">
+                        <a href="/profileLab" class="inline-flex items-center text-xs font-bold text-gray-900 hover:text-[#A38300] transition-colors gap-2">
                             Selengkapnya tentang laboratorium <span>&rarr;</span>
                         </a>
                     </div>
@@ -116,53 +116,45 @@
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-2">Kegiatan laboratorium</h2>
                     <p class="text-xs text-gray-500">Berbagai aktivitas penelitian, pembelajaran, dan pengembangan teknologi.</p>
                 </div>
-                <a href="#" class="text-xs font-bold text-gray-900 hover:text-[#A38300] border-b-2 border-[#E5B800] pb-0.5 mt-4 md:mt-0 self-start md:self-auto">
+                <a href="{{ route('activities.index') }}" class="text-xs font-bold text-gray-900 hover:text-[#A38300] border-b-2 border-[#E5B800] pb-0.5 mt-4 md:mt-0 self-start md:self-auto">
                     Lihat semua kegiatan &rarr;
                 </a>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="bg-[#f9f9f6] p-6 flex flex-col justify-between border border-gray-200/80 hover:border-gray-300 transition-colors">
-                    <div>
-                        <div class="bg-gray-300 w-full h-48 mb-6 rounded-sm flex items-center justify-center text-gray-500 text-xs">
-                            {{-- Image / Placeholder --}}
-                        </div>
-                        <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest block mb-2">RESEARCH</span>
-                        <h3 class="font-bold text-lg text-gray-900 mb-6 leading-snug">Penelitian dan pengembangan teknologi cerdas</h3>
-                    </div>
-                    <a href="#" class="text-xs font-bold text-gray-700 hover:text-black flex items-center gap-1">
-                        Selengkapnya <span>&rarr;</span>
-                    </a>
-                </div>
+                @forelse($activities as $activity)
+                    <div class="bg-[#f9f9f6] p-6 flex flex-col justify-between border border-gray-200/80 hover:border-gray-300 transition-colors">
+                        <div>
+                            <!-- Gambar / Banner Placeholder -->
+                            <div class="w-full h-48 mb-6 rounded-sm overflow-hidden bg-gray-200 flex items-center justify-center text-gray-500 text-xs">
+                                @if($activity->banner_image)
+                                    <img src="{{ asset('storage/' . $activity->banner_image) }}" alt="{{ $activity->title }}" class="w-full h-full object-cover">
+                                @else
+                                    <span class="text-gray-400">Tidak ada gambar</span>
+                                @endif
+                            </div>
 
-                <!-- Card 2 -->
-                <div class="bg-[#f9f9f6] p-6 flex flex-col justify-between border border-gray-200/80 hover:border-gray-300 transition-colors">
-                    <div>
-                        <div class="bg-gray-300 w-full h-48 mb-6 rounded-sm flex items-center justify-center text-gray-500 text-xs">
-                            {{-- Image / Placeholder --}}
-                        </div>
-                        <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest block mb-2">COLLABORATION</span>
-                        <h3 class="font-bold text-lg text-gray-900 mb-6 leading-snug">Kolaborasi akademik dan industri</h3>
-                    </div>
-                    <a href="#" class="text-xs font-bold text-gray-700 hover:text-black flex items-center gap-1">
-                        Selengkapnya <span>&rarr;</span>
-                    </a>
-                </div>
+                            <!-- Tanggal Kegiatan -->
+                            <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest block mb-2">
+                                {{ $activity->activity_date ? $activity->activity_date->format('d M Y') : 'KEGIATAN' }}
+                            </span>
 
-                <!-- Card 3 -->
-                <div class="bg-[#f9f9f6] p-6 flex flex-col justify-between border border-gray-200/80 hover:border-gray-300 transition-colors">
-                    <div>
-                        <div class="bg-gray-300 w-full h-48 mb-6 rounded-sm flex items-center justify-center text-gray-500 text-xs">
-                            {{-- Image / Placeholder --}}
+                            <!-- Judul Kegiatan -->
+                            <h3 class="font-bold text-lg text-gray-900 mb-6 leading-snug line-clamp-2">
+                                {{ $activity->title }}
+                            </h3>
                         </div>
-                        <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest block mb-2">LEARNING</span>
-                        <h3 class="font-bold text-lg text-gray-900 mb-6 leading-snug">Pembelajaran dan pengembangan kompetensi</h3>
+
+                        <!-- Tombol Detail -->
+                        <a href="{{ route('activities.show', $activity->slug) }}" class="text-xs font-bold text-gray-700 hover:text-black flex items-center gap-1 mt-auto">
+                            Selengkapnya <span>&rarr;</span>
+                        </a>
                     </div>
-                    <a href="#" class="text-xs font-bold text-gray-700 hover:text-black flex items-center gap-1">
-                        Selengkapnya <span>&rarr;</span>
-                    </a>
-                </div>
+                @empty
+                    <div class="col-span-full text-center py-12 text-gray-500 text-sm">
+                        Belum ada kegiatan yang ditambahkan.
+                    </div>
+                @endforelse
             </div>
 
         </div>

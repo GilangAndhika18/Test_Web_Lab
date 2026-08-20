@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/', [ActivityPublicController::class, 'home']);
 
 Route::get('/member', [GuestMemberController::class, 'index'])->name('member');
 Route::get('/publikasi', [GuestPublicationController::class, 'index'])->name('publikasi');

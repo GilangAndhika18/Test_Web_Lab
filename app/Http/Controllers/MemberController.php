@@ -7,6 +7,7 @@ use App\Models\Member;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class MemberController extends Controller
 {
@@ -14,6 +15,7 @@ class MemberController extends Controller
     {
         $search = $request->query('search');
         $positionId = $request->query('position_id');
+        $researchType = $request->query('research_type'); // Filter Tambahan
         $sortBy = $request->query('sort_by', 'created_at');
         $sortOrder = $request->query('sort_order', 'desc');
 
@@ -30,6 +32,10 @@ class MemberController extends Controller
             ->when($positionId, function ($query, $positionId) {
                 return $query->where('position_id', $positionId);
             })
+            // Filter Berdasarkan Tipe Penelitian
+            ->when($researchType, function ($query, $researchType) {
+                return $query->where('research_type', $researchType);
+            })
             // Sorting Berdasarkan Nama / Default Terbaru
             ->when(in_array($sortBy, ['name']), function ($query) use ($sortBy, $sortOrder) {
                 return $query->orderBy($sortBy, $sortOrder === 'desc' ? 'desc' : 'asc');
@@ -42,7 +48,7 @@ class MemberController extends Controller
         // Mengambil semua data jabatan untuk dropdown filter pada View
         $positions = Position::orderBy('level', 'asc')->get();
 
-        return view('admin.members.index', compact('members', 'search', 'positions'));
+        return view('admin.members.index', compact('members', 'search', 'positions', 'positionId', 'researchType'));
     }
 
     public function create()
@@ -54,16 +60,17 @@ class MemberController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'position_id'         => 'nullable|exists:positions,id',
-            'name'                => 'required|string|max:255',
-            'nip_nim'             => 'nullable|string|max:50',
-            'email'               => 'nullable|email|max:255',
-            'avatar'              => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'bio'                 => 'nullable|string',
-            'google_scholar_url'  => 'nullable|url',
-            'scopus_url'          => 'nullable|url',
-            'linkedin_url'        => 'nullable|url',
-            'is_active'           => 'boolean',
+            'position_id'        => 'nullable|exists:positions,id',
+            'name'               => 'required|string|max:255',
+            'nip_nim'            => 'nullable|string|max:50',
+            'email'              => 'nullable|email|max:255',
+            'research_type'      => ['nullable', Rule::in(['skripsi', 'hibah_dosen', 'mandiri'])],
+            'avatar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'bio'                => 'nullable|string',
+            'google_scholar_url' => 'nullable|url',
+            'scopus_url'         => 'nullable|url',
+            'linkedin_url'       => 'nullable|url',
+            'is_active'          => 'boolean',
         ]);
 
         if ($request->hasFile('avatar')) {
@@ -86,16 +93,17 @@ class MemberController extends Controller
     public function update(Request $request, Member $member)
     {
         $validated = $request->validate([
-            'position_id'         => 'nullable|exists:positions,id',
-            'name'                => 'required|string|max:255',
-            'nip_nim'             => 'nullable|string|max:50',
-            'email'               => 'nullable|email|max:255',
-            'avatar'              => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'bio'                 => 'nullable|string',
-            'google_scholar_url'  => 'nullable|url',
-            'scopus_url'          => 'nullable|url',
-            'linkedin_url'        => 'nullable|url',
-            'is_active'           => 'boolean',
+            'position_id'        => 'nullable|exists:positions,id',
+            'name'               => 'required|string|max:255',
+            'nip_nim'            => 'nullable|string|max:50',
+            'email'              => 'nullable|email|max:255',
+            'research_type'      => ['nullable', Rule::in(['skripsi', 'hibah_dosen', 'mandiri'])],
+            'avatar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'bio'                => 'nullable|string',
+            'google_scholar_url' => 'nullable|url',
+            'scopus_url'         => 'nullable|url',
+            'linkedin_url'       => 'nullable|url',
+            'is_active'          => 'boolean',
         ]);
 
         if ($request->hasFile('avatar')) {

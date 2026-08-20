@@ -88,8 +88,8 @@
                             $linkUrl = \Illuminate\Support\Str::startsWith($item->doi, ['http://', 'https://']) 
                                 ? $item->doi 
                                 : 'https://doi.org/' . ltrim($item->doi, '/');
-                        } elseif (!empty($item->url)) {
-                            $linkUrl = $item->url;
+                        } elseif (!empty($item->paper_url)) {
+                            $linkUrl = $item->paper_url;
                         }
                     @endphp
 

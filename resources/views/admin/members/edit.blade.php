@@ -39,7 +39,19 @@
                             @error('position_id') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                         </div>
 
+                        {{-- Tipe Penelitian --}}
                         <div>
+                            <label class="block text-sm font-medium text-gray-700">Tipe Penelitian</label>
+                            <select name="research_type" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm text-sm">
+                                <option value="">-- Pilih Tipe Penelitian --</option>
+                                <option value="skripsi" {{ old('research_type', $member->research_type) == 'skripsi' ? 'selected' : '' }}>Skripsi / Tugas Akhir</option>
+                                <option value="hibah_dosen" {{ old('research_type', $member->research_type) == 'hibah_dosen' ? 'selected' : '' }}>Riset Dosen</option>
+                                <option value="mandiri" {{ old('research_type', $member->research_type) == 'mandiri' ? 'selected' : '' }}>Penelitian Mandiri</option>
+                            </select>
+                            @error('research_type') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="md:col-span-2">
                             <label class="block text-sm font-medium text-gray-700">Email</label>
                             <input type="email" name="email" value="{{ old('email', $member->email) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm text-sm">
                             @error('email') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror

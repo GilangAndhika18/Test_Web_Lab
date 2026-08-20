@@ -14,7 +14,7 @@ class Member extends Model
 
     protected $fillable = [
         'position_id', 'name', 'nip_nim', 'email', 'avatar',
-        'bio', 'google_scholar_url', 'scopus_url', 'linkedin_url', 'is_active',
+        'bio', 'research_type','google_scholar_url', 'scopus_url', 'linkedin_url', 'is_active',
     ];
 
     protected $casts = [
