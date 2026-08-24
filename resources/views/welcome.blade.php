@@ -32,14 +32,51 @@
                     </div>
                 </div>
 
-                <!-- Right Hero Banner Placeholder -->
+                <!-- Right Hero Banner (AUTOPLAY CAROUSEL WITH PAUSE ON HOVER) -->
                 <div class="lg:col-span-6 relative">
-                    <div class="bg-gray-300 w-full h-[360px] sm:h-[420px] rounded-sm relative overflow-hidden flex items-center justify-center text-gray-500 font-semibold text-sm">
-                        {{-- Hero Image / Placeholder --}}
-                        <div class="absolute bottom-0 right-0 bg-white p-4 shadow-md max-w-xs border-l-4 border-[#E5B800]">
-                            <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">01</p>
-                            <p class="text-xs font-bold text-gray-900 leading-snug">Ruang pengembangan penelitian dan teknologi cerdas.</p>
+                    <div id="hero-carousel" class="w-full h-[360px] sm:h-[420px] rounded-sm relative overflow-hidden bg-gray-900 shadow-lg group">
+                        
+                        <!-- Slide Items -->
+                        <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80" alt="Hero Lab 1" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <div class="bg-white p-4 shadow-md max-w-xs border-l-4 border-[#E5B800]">
+                                    <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">01</p>
+                                    <p class="text-xs font-bold text-gray-900 leading-snug">Ruang pengembangan penelitian dan teknologi cerdas.</p>
+                                </div>
+                            </div>
                         </div>
+
+                        <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Hero Lab 2" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <div class="bg-white p-4 shadow-md max-w-xs border-l-4 border-[#E5B800]">
+                                    <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">02</p>
+                                    <p class="text-xs font-bold text-gray-900 leading-snug">Pusat kolaborasi riset mahasiswa dan dosen.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none">
+                            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80" alt="Hero Lab 3" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <div class="bg-white p-4 shadow-md max-w-xs border-l-4 border-[#E5B800]">
+                                    <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">03</p>
+                                    <p class="text-xs font-bold text-gray-900 leading-snug">Eksplorasi pemrosesan citra digital & sistem cerdas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dot Navigation Indicator -->
+                        <div class="absolute top-4 right-4 flex space-x-1.5 z-10">
+                            <button class="hero-dot w-5 h-1.5 bg-[#E5B800] rounded-full transition-all duration-300"></button>
+                            <button class="hero-dot w-2 h-1.5 bg-white/50 rounded-full transition-all duration-300 hover:bg-white"></button>
+                            <button class="hero-dot w-2 h-1.5 bg-white/50 rounded-full transition-all duration-300 hover:bg-white"></button>
+                        </div>
+
                     </div>
                 </div>
 
@@ -90,7 +127,6 @@
                     <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
                         Pengembangan teknologi pengolahan komputer dan pemrosesan gambar/video untuk mengenali serta memahami informasi visual.
                     </p>
-                    <a href="#" class="absolute top-8 right-8 text-gray-400 group-hover:text-black transition-colors">&nearr;</a>
                 </div>
 
                 <!-- Card 2 -->
@@ -100,7 +136,6 @@
                     <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
                         Pengembangan sistem berbasis kecerdasan yang dapat diterapkan untuk kebutuhan industri maupun masyarakat.
                     </p>
-                    <a href="#" class="absolute top-8 right-8 text-gray-400 group-hover:text-black transition-colors">&nearr;</a>
                 </div>
             </div>
         </div>
@@ -160,4 +195,60 @@
         </div>
     </section>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const carousel = document.getElementById("hero-carousel");
+            const slides = carousel.querySelectorAll(".hero-slide");
+            const dots = carousel.querySelectorAll(".hero-dot");
+            let currentIndex = 0;
+            let timer = null;
+
+            function goToSlide(index) {
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.remove("opacity-0", "pointer-events-none");
+                        slide.classList.add("opacity-100");
+                    } else {
+                        slide.classList.remove("opacity-100");
+                        slide.classList.add("opacity-0", "pointer-events-none");
+                    }
+                });
+
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.className = "hero-dot w-5 h-1.5 bg-[#E5B800] rounded-full transition-all duration-300";
+                    } else {
+                        dot.className = "hero-dot w-2 h-1.5 bg-white/50 rounded-full transition-all duration-300 hover:bg-white";
+                    }
+                });
+                
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                const next = (currentIndex + 1) % slides.length;
+                goToSlide(next);
+            }
+
+            function startAutoplay() {
+                if (!timer) {
+                    timer = setInterval(nextSlide, 4000); // Berganti setiap 4 detik
+                }
+            }
+
+            function stopAutoplay() {
+                clearInterval(timer);
+                timer = null;
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener("click", () => goToSlide(index));
+            });
+
+            carousel.addEventListener("mouseenter", stopAutoplay);
+            carousel.addEventListener("mouseleave", startAutoplay);
+
+            startAutoplay();
+        });
+    </script>
 </x-app-layout>
