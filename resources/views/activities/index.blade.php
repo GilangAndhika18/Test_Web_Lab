@@ -94,20 +94,4 @@
         </div>
     </section>
 
-    {{-- BOTTOM BANNER --}}
-    <section class="bg-[#f9f9f6] py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white border-l-4 border-[#E5B800] p-8 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                <div>
-                    <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest block mb-1">INFORMASI & AKSES KEGIATAN</span>
-                    <h3 class="text-2xl font-black text-gray-900">Ingin mengetahui lebih jauh tentang laboratorium?</h3>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 bg-gray-100 text-xs text-gray-600 font-medium rounded-sm">Computer Vision</span>
-                    <span class="px-3 py-1 bg-gray-100 text-xs text-gray-600 font-medium rounded-sm">Artificial Intelligence</span>
-                    <span class="px-3 py-1 bg-gray-100 text-xs text-gray-600 font-medium rounded-sm">Machine Learning</span>
-                </div>
-            </div>
-        </div>
-    </section>
 </x-app-layout>
