@@ -8,6 +8,7 @@ use App\Models\Position;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Str;
 
 class MemberController extends Controller
 {
@@ -15,12 +16,11 @@ class MemberController extends Controller
     {
         $search = $request->query('search');
         $positionId = $request->query('position_id');
-        $researchType = $request->query('research_type'); // Filter Tambahan
+        $researchType = $request->query('research_type');
         $sortBy = $request->query('sort_by', 'created_at');
         $sortOrder = $request->query('sort_order', 'desc');
 
         $members = Member::with('position')
-            // Filter Search (Nama, NIP/NIM, Email)
             ->when($search, function ($query, $search) {
                 return $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
@@ -28,15 +28,12 @@ class MemberController extends Controller
                     ->orWhere('email', 'like', "%{$search}%");
                 });
             })
-            // Filter Berdasarkan Jabatan
             ->when($positionId, function ($query, $positionId) {
                 return $query->where('position_id', $positionId);
             })
-            // Filter Berdasarkan Tipe Penelitian
             ->when($researchType, function ($query, $researchType) {
                 return $query->where('research_type', $researchType);
             })
-            // Sorting Berdasarkan Nama / Default Terbaru
             ->when(in_array($sortBy, ['name']), function ($query) use ($sortBy, $sortOrder) {
                 return $query->orderBy($sortBy, $sortOrder === 'desc' ? 'desc' : 'asc');
             }, function ($query) {
@@ -45,7 +42,6 @@ class MemberController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        // Mengambil semua data jabatan untuk dropdown filter pada View
         $positions = Position::orderBy('level', 'asc')->get();
 
         return view('admin.members.index', compact('members', 'search', 'positions', 'positionId', 'researchType'));
@@ -73,7 +69,12 @@ class MemberController extends Controller
             'is_active'          => 'boolean',
         ]);
 
-        if ($request->hasFile('avatar')) {
+        // Prioritas 1: Jika ada avatar hasil crop (Base64)
+        if ($request->filled('cropped_avatar')) {
+            $validated['avatar'] = $this->uploadBase64Avatar($request->input('cropped_avatar'));
+        } 
+        // Prioritas 2: Upload file biasa tanpa crop
+        elseif ($request->hasFile('avatar')) {
             $validated['avatar'] = $request->file('avatar')->store('avatars', 'public');
         }
 
@@ -106,7 +107,15 @@ class MemberController extends Controller
             'is_active'          => 'boolean',
         ]);
 
-        if ($request->hasFile('avatar')) {
+        // Prioritas 1: Update avatar hasil crop (Base64)
+        if ($request->filled('cropped_avatar')) {
+            if ($member->avatar && Storage::disk('public')->exists($member->avatar)) {
+                Storage::disk('public')->delete($member->avatar);
+            }
+            $validated['avatar'] = $this->uploadBase64Avatar($request->input('cropped_avatar'));
+        } 
+        // Prioritas 2: Update avatar file biasa
+        elseif ($request->hasFile('avatar')) {
             if ($member->avatar && Storage::disk('public')->exists($member->avatar)) {
                 Storage::disk('public')->delete($member->avatar);
             }
@@ -129,5 +138,26 @@ class MemberController extends Controller
         $member->delete();
 
         return redirect()->route('admin.members.index')->with('success', 'Data member berhasil dihapus.');
+    }
+
+    /**
+     * Helper privat untuk mengunggah gambar Base64 dari Cropper.js
+     */
+    private function uploadBase64Avatar(string $base64Image): string
+    {
+        preg_match('/data:image\/(?<extension>[\w]+);base64,/', $base64Image, $matches);
+        $extension = $matches['extension'] ?? 'jpg';
+
+        if ($extension === 'jpeg') {
+            $extension = 'jpg';
+        }
+
+        @list(, $fileData) = explode(';', $base64Image);
+        @list(, $fileData) = explode(',', $fileData);
+
+        $fileName = 'avatars/' . Str::random(20) . '.' . $extension;
+        Storage::disk('public')->put($fileName, base64_decode($fileData));
+
+        return $fileName;
     }
 }

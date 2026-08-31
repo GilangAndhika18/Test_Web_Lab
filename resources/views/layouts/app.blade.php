@@ -24,7 +24,7 @@
                 <!-- Logo -->
                 <a href="/" class="flex items-center space-x-3">
                     <div class="flex items-center space-x-2">
-                        <img src="images/Polinema_logo.webp" class="h-8 w-auto object-contain" />
+                        <img src="images/jti_polinema.webp" class="h-8 w-auto object-contain" />
                         <img src="images/owl_student.webp" class="h-8 w-auto object-contain" />
                     </div>
                     <div class="flex flex-col">

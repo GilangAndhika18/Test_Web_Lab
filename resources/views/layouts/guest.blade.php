@@ -21,16 +21,13 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 {{-- Logo & Lab Title --}}
                 <a href="/" class="flex items-center space-x-3 group">
-                    <div class="w-8 h-8 bg-[#E5B800] flex items-center justify-center font-black text-black text-xs tracking-wider">
-                        IVSS
+                    <div class="flex items-center space-x-2">
+                        <img src="images/jti_polinema.webp" class="h-8 w-auto object-contain" />
+                        <img src="images/owl_student.webp" class="h-8 w-auto object-contain" />
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-extrabold uppercase tracking-widest text-gray-900 leading-none">
-                            Visi Cerdas
-                        </span>
-                        <span class="text-[10px] text-gray-500 font-medium tracking-wider leading-tight">
-                            & Sistem Cerdas
-                        </span>
+                        <span class="font-extrabold text-gray-900 text-sm leading-tight">Intelligent Vision</span>
+                        <span class="text-[10px] text-gray-500 font-medium leading-none">& Smart Systems</span>
                     </div>
                 </a>
 
