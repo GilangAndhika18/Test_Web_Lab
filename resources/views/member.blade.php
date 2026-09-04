@@ -92,7 +92,7 @@
                     <div class="pt-4 flex flex-wrap gap-4 text-xs font-bold text-gray-900">
                         @if($headOfLab->google_scholar_url)
                             <a href="{{ $headOfLab->google_scholar_url }}" target="_blank" class="hover:text-[#A38300] inline-flex items-center gap-1 border border-gray-200 px-3 py-1.5 rounded-sm bg-gray-50">
-                                Profil Scholar <span>&nearr;</span>
+                                Scholar <span>&nearr;</span>
                             </a>
                         @endif
                         @if($headOfLab->scopus_url)
